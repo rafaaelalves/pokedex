@@ -1,4 +1,4 @@
-import { Stack } from 'expo-router';
+import { Stack } from "expo-router";
 
 export default function RootLayout() {
   return (
@@ -7,9 +7,7 @@ export default function RootLayout() {
         headerShown: false, // Esconde o cabeçalho de todas as telas
       }}
     >
-      <Stack.Screen name="index"/>
-      <Stack.Screen name="pokemon"/>
-
+      <Stack.Screen name="index" />
     </Stack>
   );
 }

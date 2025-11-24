@@ -1,50 +1,125 @@
-# Welcome to your Expo app 👋
+# 📱 Pokedex App — React Native
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Uma Pokédex completa construída em React Native (Expo) com:
 
-## Get started
+- 🧭 Navegação com Expo Router
+- 🔍 Busca por nome ou ID
+- 🔄 Paginação (infinite scroll) integrada à PokéAPI
+- 📊 Tela detalhada do Pokémon
+- ⚡ Cadeia evolutiva real (com recursão)
+- 🖼️ Sprites carregados dinamicamente
+- 🎨 UI responsiva e modal de detalhes
+- 🔗 Consumo de múltiplos endpoints da PokéAPI
 
-1. Install dependencies
+Este projeto foi desenvolvido como estudo prático para consolidar conceitos de:
 
-   ```bash
-   npm install
-   ```
+- Componentização
+- Hooks (useState, useEffect)
+- Requisições assíncronas
+- Paginação real
+- Renderização condicional
+- Tratamento de estados complexos
+- Organização de pastas
+- Boas práticas no React Native
 
-2. Start the app
+# 🚀 Funcionalidades
 
-   ```bash
-   npx expo start
-   ```
+### 🔎 Pesquisa com fallback inteligente
 
-In the output, you'll find options to open the app in a
+- Digite o nome ou ID de um Pokémon
+- Filtra instantaneamente os pokémon carregados
+- Se não existir localmente, oferece botão para buscar direto na API
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+### 🔄 Paginação com infinite scroll
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+- Carrega apenas 20 por vez (limit/offset)
+- Ao chegar perto do fim da lista busca mais
+- Evita requisições duplicadas com isLoadingMore e hasMore
 
-## Get a fresh project
+### 📈 Tela detalhada com modal
 
-When you're ready, run:
+- Dados completos do Pokémon selecionado
+- Peso, altura, sprite oficial
+
+### 🧬 Cadeia evolutiva real
+
+Busca:
+
+     /pokemon/:name
+     /pokemon-species/:id
+     /evolution-chain/:id
+
+Percorre árvores evolutivas com recursão
+
+Carrega automaticamente sprite de cada evolução
+
+### 🎲 “Conheça um Pokémon!”
+
+Botão que abre um pokémon aleatório da lista carregada
+
+## 🛠️ Tecnologias utilizadas
+
+- React Native
+- TypeScript
+- Expo Router
+- PokéAPI
+- react-native-modal
+- phosphor-react-native (ícones)
+
+## 📂 Estrutura de pastas
 
 ```bash
-npm run reset-project
+app/
+index.tsx
+\_layout.tsx
+pokemon/
+[id].tsx
+
+src/
+services/
+api.ts
+types/
+pokemon.ts
+
+assets/
+pokemon/
+bulbasaur.png
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## 🔧 Instalação e execução
 
-## Learn more
+```bash
 
-To learn more about developing your project with Expo, look at the following resources:
+1. Clone o repositório
+   git clone https://github.com/seuuser/pokedex-app.git
+   cd pokedex-app
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+2. Instale as dependências
+   npm install
 
-## Join the community
+3. Execute o projeto
+   npx expo start
 
-Join our community of developers creating universal apps.
+Aponte a câmera do celular com o app do Expo Go.
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## 📸 Screenshots
+
+## 🧠 Aprendizados principais
+
+- Como estruturar projetos React Native com Expo Router
+- Como trabalhar com múltiplas requisições encadeadas
+- Recursão para navegar em estruturas complexas da PokéAPI
+- Paginação usando limit/offset real
+- Controle manual de estado com isLoadingMore, hasMore, isModalVisible, etc.
+- Componentização e renderização condicional de listas
+- Consumo de APIs com dados aninhados
+
+## 📌 Próximos passos (roadmap)
+
+- 🔖 Adicionar sistema de favoritos com AsyncStorage
+- ⭐ Tema claro/escuro
+- 🌓 Exibir detalhes avançados (tipos, stats e habilidades)
+- 🧩 Criar componente <PokemonCard /> dedicado
+- 📱 Melhorar animações e transições do modal
+- 🌐 Criar backend próprio opcional para cache/sincronização
